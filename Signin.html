@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Computer Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylesheet.css">
+</head>
+<body class="light">
+    <header class="navbar">
+        <div class="logo">Computer Academy</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#objectives">Objective</a></li>
+                <li><a href="ContactUs.html">Contact Us</a></li>
+                <li><a href="Signin.html" class="active">Sign In</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle">Toggle Theme</button>
+    </header>
+
+    <section class="hero">
+        <h1>Sign In</h1>
+        <p class="subtitle">Please fill in this form to access your account.</p>
+    </section>
+
+    <section class="form-section">
+        <form method="POST" action="Signin.php" class="signup-form" >
+            <label for="email"><b>Email</b></label>
+            <input type="email" placeholder="Enter Email" name="email" required>
+
+            <label for="psw"><b>Password</b></label>
+            <input type="password" placeholder="Enter Password" name="psw" required>
+
+            <p class="terms"><a href="#">Forgot Password?</a></p>
+
+            <div class="remember">
+                <input type="checkbox" checked="checked" name="remember"> Remember me
+            </div>
+
+            <p class="terms">Don't have an account? <a href="Apply.html">Click here</a>.</p>
+
+            <div class="buttons">
+                <a href="index.html" class="cancel">Cancel</a>
+                <button type="submit" class="submit">Sign In</button>
+            </div>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Computer Academy. All rights reserved.</p>
+    </footer>
+
+    <script>
+            const toggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.classList.add(savedTheme);
+        } else {
+            body.classList.add('light');
+        }
+
+        function updateToggleText() {
+            if (body.classList.contains('dark')) {
+                toggleBtn.textContent = 'Light Mode';
+            } else {
+                toggleBtn.textContent = 'Dark Mode';
+            }
+        }
+
+        updateToggleText();
+
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            body.classList.toggle('light');
+            const newTheme = body.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', newTheme);
+            updateToggleText();
+        });
+
+
+
+    </script>
+</body>
+</html>
+
+
